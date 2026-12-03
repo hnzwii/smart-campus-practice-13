@@ -114,7 +114,7 @@ export function checkAvailability(input: AvailabilityInput): AvailabilityResult 
   if (durationMinutes > 120) {
     issues.push({
       code: 'DURATION_TOO_LONG',
-      detail: 'Booking cannot be longer than 120 minutes (2 hours).',
+      detail: 'The requested duration exceeds the 120-minute limit. Choose a time slot of 120 minutes or less.',
     });
   }
 
