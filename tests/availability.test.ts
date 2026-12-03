@@ -57,7 +57,11 @@ test('6. exactly 120 minutes: allowed when otherwise valid — AC2', () => {
 test('7. 121 minutes: rejected — AC2', () => {
   const r = validInput({ start: 700, end: 821 });
   assert.equal(r.available, false);
-  assert.ok(r.reasons.some((s: string) => s.includes('cannot be longer than 120 minutes')));
+  assert.equal(r.reasonCode, 'DURATION_TOO_LONG');
+  assert.equal(
+    r.message,
+    'The requested duration exceeds the 120-minute limit. Choose a time slot of 120 minutes or less.',
+  );
 });
 
 test('8. blocked room — AC3', () => {
